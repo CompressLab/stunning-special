@@ -29,9 +29,9 @@ body{
     min-height:100svh;
     background:linear-gradient(
         135deg,
-        #ff9a9e 0%,
-        #fbc2eb 50%,
-        #fad0c4 100%
+        #1F2937 0%,
+        #374151 45%,
+        #4B5563 100%
     );
     overflow-x:hidden;
     display:flex;
@@ -71,18 +71,12 @@ body::before{
 }
 
 .hero{
-    background:rgba(255,255,255,0.18);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-
-    border:1px solid rgba(255,255,255,0.25);
-
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,0.12);
     border-radius:30px;
-    padding:clamp(25px,5vw,50px);
-
-    text-align:center;
-
-    box-shadow:0 25px 60px rgba(0,0,0,.12);
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
 }
 
 .heart{
@@ -140,9 +134,8 @@ h1{
 
 .card{
 
-    background:rgba(255,255,255,0.95);
-
-    border-radius:22px;
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(255,255,255,0.7);
     padding:24px;
 
     transition:.35s ease;
@@ -155,7 +148,7 @@ h1{
 }
 
 .card h3{
-    color:#ff4d6d;
+    color:#D4A373;
     margin-bottom:15px;
     font-size:1.15rem;
 }
@@ -184,7 +177,7 @@ h1{
 
     min-height:50px;
 
-    background:#ff4d6d;
+    background:#D4A373;
     color:white;
 
     font-weight:600;
@@ -194,7 +187,7 @@ h1{
 }
 
 .btn:hover{
-    background:#ff2856;
+    background:#C68B59;
 }
 
 .footer-quote{
@@ -206,26 +199,126 @@ h1{
 
 .surprise-section{
     margin-top:40px;
+    display:flex;
+    justify-content:center;
+}
+.surprise-image{
+    width:100%;
+    max-width:320px;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:24px;
+    margin:0 auto 25px;
+    display:block;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.18),
+        0 0 30px rgba(255,255,255,.4);
+    transition:.4s;
 }
 
-#surpriseMessage{
+.surprise-image:hover{
+    transform:scale(1.03);
+}
+.popup-overlay{
 
-    margin-top:15px;
+    position:fixed;
+    inset:0;
 
+    background:rgba(0,0,0,0.65);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.35s ease;
+
+    z-index:9999;
+}
+
+.popup-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-content{
+
+     background:#FFFFFF;
+
+    width:100%;
+    max-width:500px;
+
+   border-radius:28px;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.25);
+
+    padding:25px;
+
+    text-align:center;
+
+    position:relative;
+
+    color:#333;
+
+    animation:popupScale .35s ease;
+}
+
+@keyframes popupScale{
+
+    from{
+        transform:scale(.85);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close-btn{
+
+    position:absolute;
+
+    top:15px;
+    right:15px;
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f2f2f2;
+
+    cursor:pointer;
+
+    font-size:1.2rem;
+
+    transition:.3s;
+}
+
+.close-btn:hover{
+
+    background:#D4A373;
     color:white;
+}
 
-    max-height:0;
-    overflow:hidden;
+.popup-content h2{
 
-    transition:max-height .8s ease;
+    margin-bottom:15px;
 
-    font-size:1.05rem;
-    line-height:1.9;
+    color:#D4A373;
 }
 
 .special-btn{
     background:white;
-    color:#ff4d6d;
+    color:#D4A373;
     border:none;
 
     min-height:55px;
@@ -280,7 +373,7 @@ h1{
 
     <div class="hero">
 
-        <div class="heart">❤️</div>
+        <div class="heart">🤍</div>
 
         <!-- Change her name here -->
         <h1 id="mainTitle">For Someone Truly Special</h1>
@@ -323,7 +416,7 @@ h1{
 
                 <div class="reveal">
                     Beauty isn't only about appearances.
-                    It's in your smile, your warmth,
+                    It's in your eyes, smile, your mere presence,
                     and the quiet confidence with which you carry yourself.
                 </div>
 
@@ -369,36 +462,51 @@ h1{
 
         </div>
 
-        <div class="surprise-section">
+      <div class="surprise-section">
 
-            <button class="special-btn" id="surpriseBtn">
-                🎁 Open One Last Surprise
-            </button>
+    <button class="special-btn" id="surpriseBtn">
+        🎁 Open One Last Surprise
+    </button>
 
-            <div id="surpriseMessage">
+</div>
 
-                <p>
-                    If there is one thing more beautiful than your smile,
-                    it's the person behind it.
-                </p>
+<!-- Popup -->
 
-                <br>
+<div id="popupOverlay" class="popup-overlay">
 
-                <p>
-                    Your simplicity is refreshing.
-                    Your sweetness is unforgettable.
-                    Your beauty is effortless.
-                </p>
+    <div class="popup-content">
 
-                <br>
+        <button class="close-btn" id="closePopup">
+            ✕
+        </button>
 
-                <p>
-                    Never change. ❤️
-                </p>
+        <img
+            src="images/image.jpg"
+            alt="Beautiful Eyes"
+            class="surprise-image"
+        >
 
-            </div>
+        <h2>✨ Just One More Thing... ✨</h2>
 
-        </div>
+        <p>
+            If there is one thing more beautiful than your eyes,
+            it's the kindness, simplicity, and warmth they reflect.
+        </p>
+
+        <br>
+
+      <p>
+    Some people are beautiful because of how they look.
+    Some people are beautiful because of who they are.
+    You're both. ❤️
+</p>
+
+        <br>
+
+    </div>
+
+</div>
+
 
         <div class="footer-quote">
 
@@ -450,19 +558,30 @@ document.querySelectorAll('.btn').forEach(button=>{
 
 /* Surprise message */
 
+const popup =
+document.getElementById('popupOverlay');
+
 document
 .getElementById('surpriseBtn')
 .addEventListener('click',()=>{
 
-    const msg=document.getElementById('surpriseMessage');
+    popup.classList.add('show');
+});
 
-    if(msg.style.maxHeight){
+document
+.getElementById('closePopup')
+.addEventListener('click',()=>{
 
-        msg.style.maxHeight=null;
+    popup.classList.remove('show');
+});
 
-    }else{
+/* Close if user taps outside popup */
 
-        msg.style.maxHeight='500px';
+popup.addEventListener('click',(e)=>{
+
+    if(e.target === popup){
+
+        popup.classList.remove('show');
     }
 });
 
